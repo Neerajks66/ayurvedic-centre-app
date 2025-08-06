@@ -9,16 +9,20 @@ class ApiService {
 
     final response = await http.post(
       url,
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
       body: {'username': username, 'password': password},
     );
 
-    print("STATUS: ${response.statusCode}");
-    print("BODY: ${response.body}");
-
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      return data['token'];
+      final json = jsonDecode(response.body);
+      if (json['status'] == true) {
+        return json['token']; // or whatever the correct field is
+      } else {
+        print('Login failed: ${json['message']}');
+        return null;
+      }
     } else {
+      print('HTTP error: ${response.statusCode}');
       return null;
     }
   }

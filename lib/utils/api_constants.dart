@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String baseUrl = 'https://flutter-amr.noviindus.in/api/';
+  static const String baseUrl = 'https://flutter-amr.noviindus.in/api/login';
 
   static const String loginUrl = '${baseUrl}login';
   static const String patientListUrl = '${baseUrl}patientList';
